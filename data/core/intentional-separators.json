@@ -1,0 +1,38 @@
+{
+  "description": "These four core entries are deliberate separators or an empty prefix. They are not missing translations and should not be filled with invented words.",
+  "count": 4,
+  "entries": [
+    {
+      "namespace": "chat",
+      "key": "message.stepProcess.sharedPrefix",
+      "source": "",
+      "target": "",
+      "deliberate": true,
+      "note": "Intentional empty string. The source is empty and the target is empty; this is a formatting prefix, not a missing translation."
+    },
+    {
+      "namespace": "pluginManager",
+      "key": "sentenceSeparator",
+      "source": " ",
+      "target": " ",
+      "deliberate": true,
+      "note": "Intentional single space. This is a punctuation separator assembled between sentences, not untranslated copy."
+    },
+    {
+      "namespace": "schedule.catalog",
+      "key": "cron.part.join",
+      "source": " ",
+      "target": " ",
+      "deliberate": true,
+      "note": "Intentional single space joining cron expression parts."
+    },
+    {
+      "namespace": "schedule.manager",
+      "key": "cron.part.join",
+      "source": " ",
+      "target": " ",
+      "deliberate": true,
+      "note": "Intentional single space joining cron expression parts."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "name": "dsh-locale-tr-community",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Unofficial Turkish language pack for the DeepSeek Harness core interface. Registers tr through the public locale API and falls back to English where coverage is missing.",
+  "license": "MIT",
+  "type": "module",
+  "main": "lib/index.js",
+  "icon": "icon.svg",
+  "files": [
+    "lib",
+    "locale",
+    "docs",
+    "cordis.patch.yml",
+    "icon.svg",
+    "build-info.json",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "licenses",
+    "README.md"
+  ],
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": []
+    }
+  },
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.4.0-alpha.1 <0.4.1-0"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "pack": "node tools/pack.mjs",
+    "verify": "node tools/verify-release.mjs"
+  }
+}

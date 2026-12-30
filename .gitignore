@@ -1,0 +1,16 @@
+# Generated package, archive and verification output
+/release/
+/dist/
+/node_modules/
+/coverage/
+
+# Local profiles, credentials, logs and editor/OS state
+.env
+.env.*
+*.log
+*.pem
+*.key
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

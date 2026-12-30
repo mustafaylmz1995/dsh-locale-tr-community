@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Türkçe topluluk dil paketi",
+    "description": "Resmî DeepSeek Harness çekirdek arayüzü için resmî olmayan Türkçe sözlük taslağı. tr dilini genel API ile kaydeder; eksik bir çeviri İngilizceye döner. Masaüstü kabuğunu değiştirmez.",
+    "detail": "docs/DETAIL.md"
+  }
+}

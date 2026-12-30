@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="Türkçe dil simgesi">
+  <rect x="2" y="2" width="32" height="32" rx="8" fill="#34456b"/>
+  <path d="M8 11h20v10.5H20l-3.75 4.25V21.5H8Z" fill="#f4f6fb"/>
+  <path d="M15.75 13.05v6.35M12.4 13.9h6.7" fill="none" stroke="#34456b" stroke-width="1.9" stroke-linecap="round"/>
+  <circle cx="23.9" cy="16.25" r="1.35" fill="#b9d0ff"/>
+</svg>
