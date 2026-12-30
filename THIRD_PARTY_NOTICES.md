@@ -4,15 +4,15 @@ This is an independent, unofficial community project. It is not published, endor
 
 ## DeepSeek Harness source strings and locale identifiers
 
-The English source strings, keys and namespace names in `data/core/en-tr.jsonl` were collected from the interface dictionaries shipped with `@deepseek-ai/dsh` and its first-party client locale packages, version `0.4.0-alpha.1`. The upstream DeepSeek Harness project is licensed under the MIT License. Its original notice is reproduced byte for byte in [`licenses/DeepSeek-DSH-MIT.txt`](licenses/DeepSeek-DSH-MIT.txt), including the upstream copyright line:
+The English source strings, keys and namespace names in `data/core/en-tr.jsonl` were collected from the interface dictionaries shipped with `@deepseek-ai/dsh` and its first-party client locale packages, version `0.4.0-alpha.1`, with Web dictionary updates from `0.4.0-rc.2`. The upstream DeepSeek Harness project is licensed under the MIT License. Its original notice is reproduced byte for byte in [`licenses/DeepSeek-DSH-MIT.txt`](licenses/DeepSeek-DSH-MIT.txt), including the upstream copyright line:
 
 > Copyright (c) 2026 DeepSeek
 
-That upstream notice concerns the upstream material. It does not state that DeepSeek authored, approved or endorses the Turkish translations or this package. The project's own proposed MIT license is in [`LICENSE`](LICENSE) and uses the generic attribution `dsh-locale-tr-community contributors`.
+That upstream notice concerns the upstream material. It does not state that DeepSeek authored, approved or endorses the Turkish translations or this package. The project's own MIT license is in [`LICENSE`](LICENSE) and uses the generic attribution `dsh-locale-tr-community contributors`.
 
 ## Turkish translations and original project work
 
-The Turkish target strings are proposed community translations drafted with AI assistance from the English source material. They have not undergone comprehensive native-speaker editorial review. Contributors retain responsibility to submit only material they may license. The proposed license for the project's own code, documentation, artwork and Turkish contributions is MIT, subject to the project owner's approval before public release.
+The Turkish target strings are proposed community translations drafted with AI assistance from the English source material. They have not undergone comprehensive native-speaker editorial review. Contributors retain responsibility to submit only material they may license. The license for the project's own code, documentation, artwork and Turkish contributions is MIT.
 
 ## Scope of included material
 

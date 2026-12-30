@@ -18,14 +18,14 @@ test('the reviewed core memory has the stated coverage, digest and preserved int
   assert.equal(report.locale, 'tr')
   assert.equal(report.fallback, 'en')
   assert.equal(report.namespaces, 91)
-  assert.equal(report.entries, 5542)
+  assert.equal(report.entries, 5552)
   assert.deepEqual(report.emptyOrWhitespaceTargets, [
     'chat/message.stepProcess.sharedPrefix',
     'pluginManager/sentenceSeparator',
     'schedule.catalog/cron.part.join',
     'schedule.manager/cron.part.join',
   ])
-  assert.equal(report.sha256, 'a0ebe31df5d1d3c020d55e595f847a7b532916c3f5fdaae2affc37f3eb15821d')
+  assert.equal(report.sha256, '0dc25d37ee52c70e47ac72cc600e0ff2f693891965a881622187e81e2337e14b')
   assert.ok(Object.values(report.checks).every(value => value === true))
   assert.equal(Object.keys(dictionaries).length, 91)
   assert.equal(dictionaries.chat['message.stepProcess.sharedPrefix'], '')
@@ -39,7 +39,7 @@ test('the reviewed core memory has the stated coverage, digest and preserved int
   assert.equal(dictionaries.common['number.thousand'], '{value} B')
   assert.equal(dictionaries.common['markdown.truncatedCharacters'], '… {total} karakterden sonra kısaltıldı')
   assert.equal(dictionaries.settings['desktop.channel.title'], 'Güncelleme kanalı')
-  assert.equal(verifyTranslationMemory(rows, 5542).entries, 5542)
+  assert.equal(verifyTranslationMemory(rows, 5552).entries, 5552)
   assert.throws(() => verifyTranslationMemory(rows, 5541), /unexpected translation count/)
   const separators = JSON.parse(fs.readFileSync(path.join(root, 'data/core/intentional-separators.json'), 'utf8'))
   assert.equal(separators.count, 4)

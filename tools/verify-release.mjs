@@ -21,7 +21,7 @@ export function verifyContents(archive) {
   if (!Array.isArray(names) || typeof read !== 'function') fail('invalid archive reader')
   const readText = name => read(name).toString('utf8')
   const manifest = JSON.parse(readText('package/package.json'))
-  if (manifest.name !== 'dsh-locale-tr-community' || manifest.version !== '0.1.0') fail('unexpected package name or version')
+  if (manifest.name !== 'dsh-locale-tr-community' || manifest.version !== '0.1.1') fail('unexpected package name or version')
   if (manifest.license !== 'MIT' || manifest.type !== 'module' || manifest.private !== true) fail('unexpected package metadata')
   if (!manifest.dsh?.bundle?.patch || manifest.dsh.client?.platform !== 'web') fail('missing browser bundle declaration')
   if (manifest.dsh.client.immediately !== true) fail('unexpected immediate loading declaration')
@@ -67,9 +67,9 @@ export function verifyContents(archive) {
   if (read('package/icon.svg').length > 262144) fail('icon exceeds size bound')
   const build = JSON.parse(readText('package/build-info.json'))
   if (build.package !== manifest.name || build.version !== manifest.version || build.schema !== 'dsh-locale-tr-community/build-v1') fail('build identity mismatch')
-  if (build.entries !== 5542 || build.namespaces !== 91 || build.locale !== 'tr' || build.fallback !== 'en') fail('unexpected build coverage')
+  if (build.entries !== 5552 || build.namespaces !== 91 || build.locale !== 'tr' || build.fallback !== 'en') fail('unexpected build coverage')
   if (!Object.values(build.checks).every(value => value === true)) fail('a build integrity check did not pass')
-  if (build.compatibilityClaim?.includes('not tested inside a running DSH GUI') !== true) fail('compatibility evidence wording changed')
+  if (build.compatibilityClaim?.includes('GUI checks are recorded separately.') !== true) fail('compatibility evidence wording changed')
 
   const client = readText('package/lib/client.js')
   if (sha256(client) !== build.bundle.sha256 || Buffer.byteLength(client) !== build.bundle.bytes) fail('client bundle digest/size mismatch')
@@ -100,7 +100,7 @@ export function verifyContents(archive) {
     if (embedded[row.namespace]?.[row.key] !== row.target) fail('embedded output differs from reviewed translation for ' + row.namespace + '/' + row.key)
   }
   if (Object.values(embedded).reduce((total, dict) => total + Object.keys(dict).length, 0) !== sourceRows.length) fail('extra embedded strings')
-  const report = verifyTranslationMemory(sourceRows, 5542)
+  const report = verifyTranslationMemory(sourceRows, 5552)
   if (report.sha256 !== build.sha256) fail('translation dictionary digest mismatch')
   if (JSON.stringify(report.emptyOrWhitespaceTargets) !== JSON.stringify(build.emptyOrWhitespaceTargets)) fail('intentional separator inventory mismatch')
   if (read('package/licenses/DeepSeek-DSH-MIT.txt').equals(fs.readFileSync(path.join(root, 'licenses/DeepSeek-DSH-MIT.txt'))) === false) fail('upstream license notice changed')
@@ -120,7 +120,7 @@ export function verifyContents(archive) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const target = process.argv[2] ?? path.join(root, 'release', 'dsh-locale-tr-community-0.1.0.tgz')
+  const target = process.argv[2] ?? path.join(root, 'release', 'dsh-locale-tr-community-0.1.1.tgz')
   const archive = readTarball(fs.readFileSync(target))
   console.log(JSON.stringify({ archive: path.basename(target), bytes: fs.statSync(target).size, sha256: sha256(fs.readFileSync(target)), ...verifyContents(archive) }, null, 2))
 }

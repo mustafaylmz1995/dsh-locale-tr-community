@@ -34,7 +34,7 @@ const buildInfo = {
   bundle: { file: 'lib/client.js', bytes: Buffer.byteLength(code), sha256: digest },
   ...report,
   members,
-  compatibilityClaim: 'Locale API and packaging only; not tested inside a running DSH GUI by this build.',
+  compatibilityClaim: 'Locale API and packaging only; GUI checks are recorded separately.',
 }
 fs.writeFileSync(path.join(root, 'build-info.json'), JSON.stringify(buildInfo, null, 2) + '\n', 'utf8')
 console.log(JSON.stringify(buildInfo, null, 2))

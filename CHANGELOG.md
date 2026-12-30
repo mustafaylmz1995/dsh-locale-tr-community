@@ -1,10 +1,16 @@
 # Değişiklikler
 
-Bu dosya insan tarafından okunabilir sürüm notlarını tutar. Biçim [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) ilkelerinden esinlenir; proje anlam sürümü kullanır. Her kayıt bir yayının gerçekleştiği anlamına gelmez; 0.1.0 ilk topluluk önizlemesidir.
+## [0.1.1] - 2026-12-30
 
-## [0.1.0] - 2026-12-30 — topluluk önizlemesi, yayın adayı
+- Web profilindeki `0.4.0-rc.2` sözlüklerinden 10 yeni anahtar ve 4 kaynak değişikliği işlendi. 7 eski anahtar önceki sürümler için korundu. 91 ad alanında toplam 5.552 kayıt.
+- İşlem geçmişi, işlem ayrıntıları, Nightly ve eklenti metinleri düzenlendi.
+- Tekrarlanan veya iç içe çağrılan kaldırma işlemi her kaydı yalnız bir kez temizler.
+- İki resmî LocaleRuntime sürümüyle CI, izole Web testi ve İngilizce anahtar karşılaştırması eklendi.
+- Kurulum, indirmeler, MIT bildirimi ve Web doğrulama kayıtları güncellendi.
 
-Bu ilk kullanılabilir aday, daha önce toplanan katkı belleğinin seçilmiş çekirdek kısmından bağımsız bir topluluk dil eklentisi üretir. Resmî DSH ürünü değildir.
+## [0.1.0] - 2026-12-30 — topluluk önizlemesi
+
+Bu ilk sürüm, daha önce toplanan katkı belleğinin seçilmiş çekirdek kısmından bağımsız bir topluluk dil eklentisi üretir. Resmî DSH ürünü değildir.
 
 ### Eklenen
 
@@ -14,7 +20,7 @@ Bu ilk kullanılabilir aday, daha önce toplanan katkı belleğinin seçilmiş �
 - Yalnız kendi açtığı kayıtları geri alan, tekrarlanan kapatmaya dayanıklı yaşam döngüsü. Başka bir Türkçe sağlayıcının kaydı ezilmez; kısmi çakışmada yapılan kayıtlar geri alınır.
 - Bağımlılıksız derleme, veri doğrulama, deterministik ustar/gzip paketleme, izin listesi ve arşiv içerik doğrulama araçları.
 - `build-info.json` içinde paket sürümü, derleme özetleri, kapsam raporu ve dağıtılan diğer üyelerin SHA-256 içerik özetleri.
-- Kaynak depoda MIT lisans önerisi, upstream MIT bildirimi, Türkçe README, kurulum rehberi, katkı ve güvenlik belgeleri, eklenti içi açıklama ve özgün SVG simge.
+- Kaynak depoda MIT lisansı, upstream MIT bildirimi, Türkçe README, kurulum rehberi, katkı ve güvenlik belgeleri, eklenti içi açıklama ve özgün SVG simge.
 
 ### Güvenlik ve gizlilik
 
@@ -25,7 +31,7 @@ Bu ilk kullanılabilir aday, daha önce toplanan katkı belleğinin seçilmiş �
 ### Doğrulanan
 
 - Ayrıntılar `docs/VERIFICATION.md` dosyasındadır: otomatik testler, kurulu resmî `LocaleRuntime` ile bellek içi API uyumluluğu, izole npm tüketicisine kurulum, paketlenmiş DSH CLI ile geçici profilde kurulum, oluşturulan yapılandırmada eklenti satırının görülmesi ve kaldırma.
-- Native Desktop'un canlı profiline kurulum veya gerçek GUI görsel testi yapılmamıştır. Başka DSH sürümleri için uyumluluk iddia edilmez.
+- Yayım sonrasında [izole Web testi](docs/GUI-VERIFICATION.md) yapıldı. Native Desktop profili sınanmadı. Başka DSH sürümleri için uyumluluk iddia edilmez.
 
 ### Bilinen sınırlar
 

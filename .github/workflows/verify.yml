@@ -1,0 +1,55 @@
+name: Verify Turkish pack
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 6 * * 1'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        runtime: ['0.4.0-alpha.1', '0.4.0-rc.2']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - name: Build and check tracked output
+        run: |
+          npm run build
+          git diff --exit-code -- lib/client.js build-info.json
+      - name: Test against official LocaleRuntime
+        run: |
+          archive=$(npm pack --silent --ignore-scripts --pack-destination "$RUNNER_TEMP" "@deepseek-ai/dsh-client-locale@${{ matrix.runtime }}")
+          tar xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP" package/lib/client.js
+          DSH_LOCALE_RUNTIME="$RUNNER_TEMP/package/lib/client.js" npm test
+      - run: npm run pack && npm run verify
+  upstream:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '26'
+      - name: Compare default Web profile with npm latest
+        env:
+          CHROME_CHANNEL: chrome
+        run: |
+          work=$(mktemp -d)
+          cd "$work"
+          npm install --ignore-scripts --no-audit --no-fund @deepseek-ai/dsh@latest playwright@1.66.1
+          node_modules/.bin/dsh --version
+          node "$GITHUB_WORKSPACE/tools/web-check.mjs" --capture
+          node "$GITHUB_WORKSPACE/tools/drift.mjs" snapshot.json

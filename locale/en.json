@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Turkish community language pack",
-    "description": "Unofficial draft Turkish dictionaries for the DeepSeek Harness core interface. Registers tr through the public locale API, falls back to English for missing entries, and does not translate the desktop shell.",
+    "description": "Unofficial community Turkish dictionaries for the DeepSeek Harness core interface. Registers tr through the public locale API, falls back to English for missing entries, and does not translate the desktop shell.",
     "detail": "docs/DETAIL.md"
   }
 }

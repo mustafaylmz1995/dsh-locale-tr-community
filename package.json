@@ -1,6 +1,6 @@
 {
   "name": "dsh-locale-tr-community",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Unofficial Turkish language pack for the DeepSeek Harness core interface. Registers tr through the public locale API and falls back to English where coverage is missing.",
   "license": "MIT",

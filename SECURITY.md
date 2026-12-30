@@ -2,7 +2,7 @@
 
 ## Desteklenen sürümler
 
-Bu depo yayın öncesi bir topluluk önizlemesidir. Güvenlik düzeltmeleri yalnız güncel aday hattına, başlangıçta `0.1.x` sürümüne uygulanır. Daha eski kopyalar, başka bir kaynaktan değiştirilmiş paketler veya üçüncü taraf çatal ve yamalar bu politikanın kapsamında değildir.
+Bu depo bir topluluk önizlemesidir. Güvenlik düzeltmeleri yalnız güncel sürüm hattına, başlangıçta `0.1.x` sürümüne uygulanır. Daha eski kopyalar, başka bir kaynaktan değiştirilmiş paketler veya üçüncü taraf çatal ve yamalar bu politikanın kapsamında değildir.
 
 ## Bildirim kanalı
 

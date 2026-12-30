@@ -59,7 +59,10 @@ export function registerTurkish(locale, dictionaries) {
     try { disposeLanguage?.() } catch {}
     throw error
   }
+  let disposed = false
   return function disposeTurkish() {
+    if (disposed) return
+    disposed = true
     for (const dispose of registrations.reverse()) {
       try { dispose() } catch {}
     }

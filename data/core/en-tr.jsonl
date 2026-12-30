@@ -24,6 +24,7 @@
 {"namespace":"agent-team","key":"disable.warning","source":"Disabling it may affect cache reuse, increase subsequent token usage and costs, and affect collaboration on the current task.","target":"Devre dışı bırakmak önbellek yeniden kullanımını etkileyebilir, sonraki token kullanımını ve maliyetleri artırabilir ve mevcut görevdeki iş birliğini etkileyebilir."}
 {"namespace":"agent-team","key":"failure","source":"Invalid persisted task record: {message}","target":"Kalıcı olarak saklanan görev kaydı geçersiz: {message}"}
 {"namespace":"agent-team","key":"hover.owner","source":"Owner: {name}","target":"Sahibi: {name}"}
+{"namespace":"agent-team","key":"mode.defaultFailed","source":"Team mode changed for this session. Could not confirm the default was saved for new sessions.","target":"Bu oturum için ekip modu değişti. Yeni oturumlar için varsayılan ayarın kaydedildiği doğrulanamadı."}
 {"namespace":"agent-team","key":"mode.description","source":"Coordinate work and progress across agents with a shared task board for better results on complex tasks, with correspondingly higher token costs.","target":"Karmaşık görevlerde daha iyi sonuçlar için paylaşılan bir görev panosuyla ajanlar arasındaki çalışmayı ve ilerlemeyi koordine edin; bunun karşılığında token maliyetleri de aynı oranda artar."}
 {"namespace":"agent-team","key":"mode.failed","source":"Could not confirm the agent teamwork setting was saved. Try again: {message}","target":"Ajan ekip çalışması ayarının kaydedildiği doğrulanamadı. Yeniden deneyin: {message}"}
 {"namespace":"agent-team","key":"mode.label","source":"Enable agent teamwork","target":"Ajan ekip çalışmasını etkinleştir"}
@@ -245,13 +246,13 @@
 {"namespace":"chat","key":"row.failed","source":"Failed","target":"Başarısız"}
 {"namespace":"chat","key":"row.running","source":"Running","target":"Çalışıyor"}
 {"namespace":"chat","key":"settings.collapse.completion","source":"On completion","target":"Tamamlandığında"}
-{"namespace":"chat","key":"settings.collapse.description","source":"Choose when to automatically collapse work details","target":"Çalışma ayrıntılarının ne zaman otomatik olarak daraltılacağını seçin"}
+{"namespace":"chat","key":"settings.collapse.description","source":"Choose when to automatically collapse work details","target":"Ayrıntıların otomatik olarak ne zaman gizleneceğini belirleyin"}
 {"namespace":"chat","key":"settings.collapse.nextInput","source":"On next message","target":"Sonraki mesajda"}
-{"namespace":"chat","key":"settings.collapse.title","source":"When to Collapse Work Details","target":"Çalışma ayrıntıları ne zaman daraltılsın"}
+{"namespace":"chat","key":"settings.collapse.title","source":"When to Collapse Work Details","target":"İşlem ayrıntıları ne zaman daraltılsın?"}
 {"namespace":"chat","key":"settings.foldedReplies.all","source":"All replies","target":"Tüm yanıtlar"}
-{"namespace":"chat","key":"settings.foldedReplies.description","source":"Choose which assistant replies stay visible when work details collapse","target":"Çalışma ayrıntıları daraltıldığında hangi asistan yanıtlarının görünür kalacağını seçin"}
+{"namespace":"chat","key":"settings.foldedReplies.description","source":"Choose which assistant replies stay visible when work details collapse","target":"İşlem ayrıntıları daraltıldığında hangi asistan yanıtlarının görünür kalacağını seçin"}
 {"namespace":"chat","key":"settings.foldedReplies.final","source":"Final answer only","target":"Yalnızca nihai yanıt"}
-{"namespace":"chat","key":"settings.foldedReplies.title","source":"Replies After Collapse","target":"Daraltma sonrası yanıtlar"}
+{"namespace":"chat","key":"settings.foldedReplies.title","source":"Replies After Collapse","target":"Daraltıldığında gösterilecek yanıtlar"}
 {"namespace":"chat","key":"settings.links.description","source":"Choose where to open web links","target":"Web bağlantılarının nerede açılacağını seçin"}
 {"namespace":"chat","key":"settings.links.newTab","source":"Default Browser","target":"Varsayılan tarayıcı"}
 {"namespace":"chat","key":"settings.links.sidebar","source":"In-App Sidebar","target":"Uygulama içi kenar çubuğu"}
@@ -264,7 +265,7 @@
 {"namespace":"chat","key":"settings.transcript.description","source":"Choose how much detail to show for tool calls","target":"Araç çağrıları için ne kadar ayrıntı gösterileceğini seçin"}
 {"namespace":"chat","key":"settings.transcript.detailed","source":"Detailed","target":"Ayrıntılı"}
 {"namespace":"chat","key":"settings.transcript.standard","source":"Standard","target":"Standart"}
-{"namespace":"chat","key":"settings.transcript.title","source":"Work details","target":"Çalışma ayrıntıları"}
+{"namespace":"chat","key":"settings.transcript.title","source":"Work details","target":"İşlem ayrıntıları"}
 {"namespace":"chat","key":"settings.transcript.verbose","source":"Verbose","target":"Çok ayrıntılı"}
 {"namespace":"chat","key":"stats.cacheHit","source":"Cache hit {percent}%","target":"Önbellek isabeti %{percent}"}
 {"namespace":"chat","key":"stats.counts","source":"{turns} turns {steps} steps","target":"{turns} tur {steps} adım"}
@@ -562,6 +563,7 @@
 {"namespace":"conversation","key":"detail.field.inputSchema","source":"Input schema","target":"Giriş şeması"}
 {"namespace":"conversation","key":"detail.field.job","source":"Job ID","target":"İş ID"}
 {"namespace":"conversation","key":"detail.field.latestRun","source":"Latest run","target":"Son çalıştırma"}
+{"namespace":"conversation","key":"detail.field.match","source":"Match","target":"Eşleşme"}
 {"namespace":"conversation","key":"detail.field.message","source":"Message","target":"Mesaj"}
 {"namespace":"conversation","key":"detail.field.messageId","source":"Message ID","target":"Mesaj ID"}
 {"namespace":"conversation","key":"detail.field.methods","source":"Methods","target":"Metotlar"}
@@ -609,6 +611,7 @@
 {"namespace":"conversation","key":"detail.locations.count","source":"{count} locations","target":"{count} konum"}
 {"namespace":"conversation","key":"detail.matches.capped","source":"Result limit reached; narrow the search for more","target":"Sonuç sınırına ulaşıldı; daha fazlası için aramayı daraltın"}
 {"namespace":"conversation","key":"detail.matches.count","source":"{count} matches","target":"{count} eşleşme"}
+{"namespace":"conversation","key":"detail.matches.incomplete","source":"Some session history is not searchable","target":"Oturum geçmişinin bazı bölümlerinde arama yapılamıyor"}
 {"namespace":"conversation","key":"detail.minutes","source":"{count} min","target":"{count} dk"}
 {"namespace":"conversation","key":"detail.models.title","source":"Available models","target":"Kullanılabilir modeller"}
 {"namespace":"conversation","key":"detail.moreInInspect","source":"{count} more items available in Inspect","target":"İncele bölümünde {count} öğe daha mevcut"}
@@ -660,6 +663,8 @@
 {"namespace":"conversation","key":"detail.status.running","source":"Running","target":"Çalışıyor"}
 {"namespace":"conversation","key":"detail.status.unavailable","source":"Unavailable","target":"Kullanılamıyor"}
 {"namespace":"conversation","key":"detail.status.unsupported","source":"Unsupported","target":"Desteklenmiyor"}
+{"namespace":"conversation","key":"detail.subagents.count.one","source":"{count} subagent","target":"{count} alt ajan"}
+{"namespace":"conversation","key":"detail.subagents.count.other","source":"{count} subagents","target":"{count} alt ajan"}
 {"namespace":"conversation","key":"detail.tasks.count","source":"{count} team tasks","target":"{count} takım görevi"}
 {"namespace":"conversation","key":"detail.tasks.nextPage","source":"More tasks available; next cursor is {cursor}","target":"Daha fazla görev mevcut; sonraki imleç: {cursor}"}
 {"namespace":"conversation","key":"detail.terminals.count","source":"{count} terminals","target":"{count} terminal"}
@@ -868,7 +873,7 @@
 {"namespace":"conversation","key":"tool.title.inspectProviders","source":"Inspect providers","target":"Sağlayıcıları incele"}
 {"namespace":"conversation","key":"tool.title.interruptAgent","source":"Interrupt agent","target":"Ajanı kes"}
 {"namespace":"conversation","key":"tool.title.killJob","source":"Cancel background job","target":"Arka plan işini iptal et"}
-{"namespace":"conversation","key":"tool.title.listAgents","source":"List subagents","target":"Alt ajanları listele"}
+{"namespace":"conversation","key":"tool.title.listAgents","source":"List agents","target":"Ajanları listele"}
 {"namespace":"conversation","key":"tool.title.listJobs","source":"List background jobs","target":"Arka plan işlerini listele"}
 {"namespace":"conversation","key":"tool.title.listModels","source":"List models","target":"Modelleri listele"}
 {"namespace":"conversation","key":"tool.title.listSchedules","source":"List automation tasks","target":"Otomasyon görevlerini listele"}
@@ -1021,7 +1026,7 @@
 {"namespace":"creationRecommendations","key":"customLabel","source":"Where should it appear?","target":"Nerede görünmeli?"}
 {"namespace":"creationRecommendations","key":"customPlaceholder","source":"For example, a left sidebar entry that opens a full-page calendar","target":"Örneğin, tam sayfalık bir takvim açan sol kenar çubuğu girişi"}
 {"namespace":"creationRecommendations","key":"dismiss","source":"Not now","target":"Şimdi değil"}
-{"namespace":"creationRecommendations","key":"dismissed","source":"Dismissed","target":"Vazgeçildi"}
+{"namespace":"creationRecommendations","key":"dismissed","source":"Dismissed","target":"Şimdilik kapatıldı"}
 {"namespace":"creationRecommendations","key":"expandContent","source":"View all content","target":"Tüm içeriği görüntüle"}
 {"namespace":"creationRecommendations","key":"failed","source":"Creation failed. Try again.","target":"Oluşturma başarısız oldu. Yeniden deneyin."}
 {"namespace":"creationRecommendations","key":"heading","source":"Personalized pages","target":"Kişiselleştirilmiş sayfalar"}
@@ -1035,7 +1040,7 @@
 {"namespace":"creationRecommendations","key":"not-live-root","source":"Open the original conversation to use this card.","target":"Bu kartı kullanmak için özgün konuşmayı açın."}
 {"namespace":"creationRecommendations","key":"overridden","source":"Another configuration overrides this change.","target":"Başka bir yapılandırma bu değişikliği geçersiz kılıyor."}
 {"namespace":"creationRecommendations","key":"page","source":"Session tab","target":"Oturum sekmesi"}
-{"namespace":"creationRecommendations","key":"pageHint","source":"Open beside Chat and Trajectory","target":"Sohbet ve Yörünge'nin yanında açın"}
+{"namespace":"creationRecommendations","key":"pageHint","source":"Open beside Chat and Trajectory","target":"Sohbet ve İşlem geçmişi sekmelerinin yanında açın"}
 {"namespace":"creationRecommendations","key":"read-only","source":"This Session is read-only. Switch the permission preset to create pages.","target":"Bu oturum salt okunur. Sayfa oluşturmak için izin ön ayarını değiştirin."}
 {"namespace":"creationRecommendations","key":"removed","source":"Removed","target":"Kaldırıldı"}
 {"namespace":"creationRecommendations","key":"restart-required","source":"The change is saved. Restart DSH to apply it.","target":"Değişiklik kaydedildi. Uygulamak için DSH'yi yeniden başlatın."}
@@ -2648,7 +2653,7 @@
 {"namespace":"pluginManager","key":"installVersion","source":"Version {version}","target":"Sürüm {version}"}
 {"namespace":"pluginManager","key":"installViewTask","source":"View installation","target":"Yüklemeyi görüntüle"}
 {"namespace":"pluginManager","key":"installedTab","source":"My plugins","target":"Eklentilerim"}
-{"namespace":"pluginManager","key":"installedTitle","source":"Installed","target":"Yüklendi"}
+{"namespace":"pluginManager","key":"installedTitle","source":"Installed","target":"Yüklü"}
 {"namespace":"pluginManager","key":"installingTitle","source":"Installing the plugin…","target":"Eklenti yükleniyor…"}
 {"namespace":"pluginManager","key":"loading","source":"Reading plugins…","target":"Eklentiler okunuyor…"}
 {"namespace":"pluginManager","key":"metadataError","source":"Package metadata error: {error}","target":"Paket üst verisi hatası: {error}"}
@@ -2941,18 +2946,21 @@
 {"namespace":"pluginRecommendations","key":"connect","source":"Connect account","target":"Hesabı bağla"}
 {"namespace":"pluginRecommendations","key":"detailsFor","source":"View details: {title}","target":"Ayrıntıları görüntüle: {title}"}
 {"namespace":"pluginRecommendations","key":"dismiss","source":"Not now","target":"Şimdi değil"}
+{"namespace":"pluginRecommendations","key":"dismissFailedToast","source":"Action failed. Try again later.","target":"İşlem başarısız oldu. Daha sonra yeniden deneyin."}
 {"namespace":"pluginRecommendations","key":"dismissed","source":"Dismissed","target":"Şimdilik kapatıldı"}
 {"namespace":"pluginRecommendations","key":"enable","source":"Enable","target":"Etkinleştir"}
+{"namespace":"pluginRecommendations","key":"enableFailedToast","source":"Could not enable","target":"Etkinleştirilemedi"}
 {"namespace":"pluginRecommendations","key":"enabled","source":"Enabled","target":"Etkinleştirildi"}
 {"namespace":"pluginRecommendations","key":"failed","source":"Could not enable. Retry or check Plugins.","target":"Etkinleştirilemedi. Yeniden deneyin veya Eklentiler bölümünü kontrol edin."}
 {"namespace":"pluginRecommendations","key":"heading","source":"Recommended plugin","target":"Önerilen eklenti"}
 {"namespace":"pluginRecommendations","key":"install","source":"Install and enable","target":"Yükle ve etkinleştir"}
 {"namespace":"pluginRecommendations","key":"install-failed","source":"Could not install. Retry, or install it from Connectors in Plugins.","target":"Yüklenemedi. Yeniden deneyin veya Eklentiler bölümündeki Bağlayıcılar'dan yükleyin."}
+{"namespace":"pluginRecommendations","key":"installFailedToast","source":"Could not install","target":"Yüklenemedi"}
 {"namespace":"pluginRecommendations","key":"installing","source":"Installing…","target":"Yükleniyor…"}
 {"namespace":"pluginRecommendations","key":"lookup-failed","source":"Could not load this plugin’s details. Try again.","target":"Bu eklentinin ayrıntıları yüklenemedi. Yeniden deneyin."}
 {"namespace":"pluginRecommendations","key":"management-error","source":"Could not enable the plugin. Open its details to check the error and retry.","target":"Eklenti etkinleştirilemedi. Hatayı kontrol etmek için ayrıntılarını açın, ardından yeniden deneyin."}
 {"namespace":"pluginRecommendations","key":"not-live-root","source":"Use this recommendation in its original conversation.","target":"Bu öneriyi asıl konuşmasında kullanın."}
-{"namespace":"pluginRecommendations","key":"official","source":"Official","target":"Resmî"}
+{"namespace":"pluginRecommendations","key":"official","source":"Official plugin","target":"Resmî eklenti"}
 {"namespace":"pluginRecommendations","key":"restart-required","source":"Saved. Restart DSH to apply.","target":"Kaydedildi. Uygulamak için DSH uygulamasını yeniden başlatın."}
 {"namespace":"pluginRecommendations","key":"retry","source":"Retry enabling","target":"Etkinleştirmeyi yeniden dene"}
 {"namespace":"pluginRecommendations","key":"retryLookup","source":"Try again","target":"Yeniden dene"}
@@ -3599,7 +3607,7 @@
 {"namespace":"settings","key":"desktop.channel.details","source":"View details","target":"Ayrıntıları görüntüle"}
 {"namespace":"settings","key":"desktop.channel.develop","source":"Development","target":"Geliştirme"}
 {"namespace":"settings","key":"desktop.channel.error","source":"Could not apply update settings. Open the desktop update indicator for details.","target":"Güncelleme ayarları uygulanamadı. Ayrıntılar için masaüstü güncelleme göstergesini açın."}
-{"namespace":"settings","key":"desktop.channel.nightly","source":"Nightly","target":"Gecelik"}
+{"namespace":"settings","key":"desktop.channel.nightly","source":"Nightly","target":"Nightly"}
 {"namespace":"settings","key":"desktop.channel.readError","source":"Could not read the update channel. Restart the app.","target":"Güncelleme kanalı okunamadı. Uygulamayı yeniden başlatın."}
 {"namespace":"settings","key":"desktop.channel.result.applied","source":"Update channel changed","target":"Güncelleme kanalı değiştirildi"}
 {"namespace":"settings","key":"desktop.channel.result.apply","source":"Settings save error","target":"Ayar kaydetme hatası"}
@@ -3612,9 +3620,9 @@
 {"namespace":"settings","key":"desktop.channel.title","source":"Update channel","target":"Güncelleme kanalı"}
 {"namespace":"settings","key":"desktop.channel.unavailable","source":"Configuration unavailable","target":"Yapılandırma kullanılamıyor"}
 {"namespace":"settings","key":"desktop.channel.unlock.cancel","source":"Cancel","target":"İptal"}
-{"namespace":"settings","key":"desktop.channel.unlock.confirm","source":"Switch to nightly","target":"Gecelik sürüme geç"}
-{"namespace":"settings","key":"desktop.channel.unlock.description","source":"Nightly builds contain changes that have not been fully tested. They may crash, behave unexpectedly, or make sessions and local data incompatible with other versions. Back up important data before switching.","target":"Gecelik derlemeler tam olarak test edilmemiş değişiklikler içerir. Çökebilir, beklenmedik davranışlar gösterebilir veya oturumları ve yerel verileri diğer sürümlerle uyumsuz hale getirebilir. Geçiş yapmadan önce önemli verilerinizi yedekleyin."}
-{"namespace":"settings","key":"desktop.channel.unlock.title","source":"Switch to nightly updates?","target":"Gecelik güncellemelere geçilsin mi?"}
+{"namespace":"settings","key":"desktop.channel.unlock.confirm","source":"Switch to nightly","target":"Nightly sürüme geç"}
+{"namespace":"settings","key":"desktop.channel.unlock.description","source":"Nightly builds contain changes that have not been fully tested. They may crash, behave unexpectedly, or make sessions and local data incompatible with other versions. Back up important data before switching.","target":"Nightly derlemeler tam olarak test edilmemiş değişiklikler içerir. Çökebilir, beklenmedik davranışlar gösterebilir veya oturumları ve yerel verileri diğer sürümlerle uyumsuz hale getirebilir. Geçiş yapmadan önce önemli verilerinizi yedekleyin."}
+{"namespace":"settings","key":"desktop.channel.unlock.title","source":"Switch to nightly updates?","target":"Nightly sürümlerine geçilsin mi?"}
 {"namespace":"settings","key":"desktop.update.available","source":"Update","target":"Güncelle"}
 {"namespace":"settings","key":"desktop.update.checkFailed","source":"Could not check for updates. Please try again later.","target":"Güncellemeler denetlenemedi. Lütfen daha sonra yeniden deneyin."}
 {"namespace":"settings","key":"desktop.update.checkNetworkFailed","source":"Could not check for updates. Check your connection and try again.","target":"Güncellemeler denetlenemedi. Bağlantınızı kontrol edin ve yeniden deneyin."}
@@ -3641,7 +3649,7 @@
 {"namespace":"settings","key":"desktop.update.tasksUnavailable","source":"Task status is unavailable. Try updating again when the workspace is ready.","target":"Görev durumu kullanılamıyor. Çalışma alanı hazır olduğunda güncellemeyi yeniden deneyin."}
 {"namespace":"settings","key":"desktop.update.verifying","source":"Verifying update files…","target":"Güncelleme dosyaları doğrulanıyor…"}
 {"namespace":"settings","key":"desktop.update.versionDetail","source":"{label}: {version}","target":"{label}: {version}"}
-{"namespace":"settings","key":"developerTools.description","source":"Shows trajectory, code diffs, and all Agent presets","target":"Yörüngeyi, kod farklarını ve tüm ajan ön ayarlarını gösterir"}
+{"namespace":"settings","key":"developerTools.description","source":"Shows trajectory, code diffs, and all Agent presets","target":"Ajanın işlem adımlarını, kod değişikliklerini ve tüm ajan ön ayarlarını gösterir"}
 {"namespace":"settings","key":"developerTools.error","source":"Could not save. Please try again.","target":"Kaydedilemedi. Lütfen yeniden deneyin."}
 {"namespace":"settings","key":"developerTools.title","source":"Show coding view","target":"Kodlama görünümünü göster"}
 {"namespace":"settings","key":"general.currentVersion","source":"Current version: {version}","target":"Geçerli sürüm: {version}"}
@@ -4021,7 +4029,7 @@
 {"namespace":"settings.models","key":"timelinePrivacy","source":"Timeline may send conversation history to another provider.","target":"Zaman çizelgesi, konuşma geçmişini başka bir sağlayıcıya gönderebilir."}
 {"namespace":"settings.models","key":"title","source":"Models","target":"Modeller"}
 {"namespace":"settings.models","key":"titlePrivacy","source":"Title requests can go to another provider. With session log upload on, DeepSeek may also receive session events and environment details.","target":"Başlık istekleri başka bir sağlayıcıya gidebilir. Oturum günlüğü yüklemesi açıkken DeepSeek oturum olaylarını ve ortam ayrıntılarını da alabilir."}
-{"namespace":"settings.models","key":"welcomeBody","source":"DeepSeek Harness 0.2 is still in preview, and many areas need continued improvement and refinement. We welcome feedback and suggestions from all developers and users. The new desktop app now targets a broad range of users, while developer-related advanced features can be enabled in the settings. DeepSeek Harness’s product features and plugin APIs are expected to continue rapid iteration and evolution, and will gradually stabilize over time.\n\nWe look forward to exploring the limits of intelligence together with users and developers around the world, building on open-source, reusable, and composable infrastructure. We welcome everyone to bring their ideas to life with DeepSeek Harness and participate in the community to enrich the plugin ecosystem.","target":"DeepSeek Harness 0.2 hâlâ önizleme aşamasındadır ve birçok alanın sürekli iyileştirilmesi ve geliştirilmesi gerekmektedir. Tüm geliştiricilerin ve kullanıcıların geri bildirim ve önerilerini memnuniyetle karşılıyoruz. Yeni masaüstü uygulaması artık geniş bir kullanıcı kitlesini hedefliyor; geliştiricilerle ilgili gelişmiş özellikler ise ayarlardan etkinleştirilebiliyor. DeepSeek Harness'ın ürün özelliklerinin ve eklenti API'lerinin hızlı bir yineleme ve gelişim sürecini sürdürmesi ve zamanla kademeli olarak istikrar kazanması bekleniyor.\n\nDünyanın dört bir yanındaki kullanıcılar ve geliştiricilerle birlikte, açık kaynaklı, yeniden kullanılabilir ve birleştirilebilir bir altyapıyı temel alarak zekânın sınırlarını keşfetmeyi dört gözle bekliyoruz. Herkesi fikirlerini DeepSeek Harness ile hayata geçirmeye ve eklenti ekosistemini zenginleştirmek için topluluğa katılmaya davet ediyoruz."}
+{"namespace":"settings.models","key":"welcomeBody","source":"DeepSeek Harness is still in preview, and many areas need continued improvement and refinement. We welcome feedback and suggestions from all developers and users. The new desktop app now targets a broad range of users, while developer-related advanced features can be enabled in the settings. DeepSeek Harness’s product features and plugin APIs are expected to continue rapid iteration and evolution, and will gradually stabilize over time.\n\nWe look forward to exploring the limits of intelligence together with users and developers around the world, building on open-source, reusable, and composable infrastructure. We welcome everyone to bring their ideas to life with DeepSeek Harness and participate in the community to enrich the plugin ecosystem.","target":"DeepSeek Harness hâlâ önizleme aşamasında. Geliştirmeye devam ettiğimiz pek çok özellik var. Geliştiricilerin ve kullanıcıların geri bildirimlerini bekliyoruz. Yeni masaüstü uygulaması geniş bir kitleye hitap ediyor. Geliştiricilere yönelik gelişmiş özellikleri ayarlardan etkinleştirebilirsiniz. DeepSeek Harness özellikleri ve eklenti API’leri hızla değişmeye devam edecek ve zamanla kararlı hâle gelecek.\n\nDünyanın dört bir yanındaki kullanıcılar ve geliştiricilerle birlikte açık kaynaklı, yeniden kullanılabilir ve bir araya getirilebilir bir altyapı üzerinde yapay zekânın sınırlarını keşfetmek istiyoruz. Herkesi DeepSeek Harness ile fikirlerini hayata geçirmeye ve eklenti ekosistemini geliştirmek için topluluğa katılmaya davet ediyoruz."}
 {"namespace":"settings.models","key":"welcomeContinue","source":"Continue","target":"Devam et"}
 {"namespace":"settings.models","key":"welcomeError","source":"The acknowledgement could not be saved. Please try again.","target":"Onay kaydedilemedi. Lütfen yeniden deneyin."}
 {"namespace":"settings.models","key":"welcomeTitle","source":"Preview Notice","target":"Önizleme bildirimi"}
@@ -4994,7 +5002,7 @@
 {"namespace":"trajectory","key":"history.loadEarlier","source":"Load earlier history","target":"Önceki geçmişi yükle"}
 {"namespace":"trajectory","key":"history.loadingEarlier","source":"Loading earlier history…","target":"Önceki geçmiş yükleniyor…"}
 {"namespace":"trajectory","key":"history.loadingEarlierAria","source":"Loading earlier history…","target":"Önceki geçmiş yükleniyor…"}
-{"namespace":"trajectory","key":"history.loadingTrajectory","source":"Loading trajectory…","target":"Yörünge yükleniyor…"}
+{"namespace":"trajectory","key":"history.loadingTrajectory","source":"Loading trajectory…","target":"İşlem geçmişi yükleniyor…"}
 {"namespace":"trajectory","key":"kind.assistant","source":"ASSISTANT","target":"ASİSTAN"}
 {"namespace":"trajectory","key":"kind.compacted","source":"COMPACTED","target":"SIKIŞTIRILDI"}
 {"namespace":"trajectory","key":"kind.context","source":"CONTEXT","target":"BAĞLAM"}
@@ -5100,7 +5108,7 @@
 {"namespace":"trajectory","key":"tab.tools","source":"Tools","target":"Araçlar"}
 {"namespace":"trajectory","key":"tab.update","source":"Update","target":"Güncelleme"}
 {"namespace":"trajectory","key":"tab.usage","source":"Usage","target":"Kullanım"}
-{"namespace":"trajectory","key":"timeline.aria","source":"Trajectory timeline","target":"Yörünge zaman çizelgesi"}
+{"namespace":"trajectory","key":"timeline.aria","source":"Trajectory timeline","target":"İşlem zaman çizelgesi"}
 {"namespace":"trajectory","key":"timeline.noTimingData","source":"No timing data","target":"Zamanlama verisi yok"}
 {"namespace":"trajectory","key":"timeline.overviewAria","source":"Timeline overview; drag horizontally to focus events","target":"Zaman çizelgesi genel görünümü; olaylara odaklanmak için yatay olarak sürükleyin"}
 {"namespace":"trajectory","key":"timeline.started","source":"Started {time}","target":"Başlangıç {time}"}
@@ -5126,7 +5134,7 @@
 {"namespace":"trajectory","key":"timing.ttft","source":"TTFT","target":"TTFT"}
 {"namespace":"trajectory","key":"timing.usageUnavailable","source":"Usage unavailable","target":"Kullanım verisi mevcut değil"}
 {"namespace":"trajectory","key":"toolbar.actualTime","source":"Actual time","target":"Gerçek zaman"}
-{"namespace":"trajectory","key":"toolbar.aria","source":"Trajectory toolbar","target":"Yörünge araç çubuğu"}
+{"namespace":"trajectory","key":"toolbar.aria","source":"Trajectory toolbar","target":"İşlem geçmişi araç çubuğu"}
 {"namespace":"trajectory","key":"toolbar.calls","source":"Calls","target":"Çağrılar"}
 {"namespace":"trajectory","key":"toolbar.collapseCalls","source":"Collapse calls","target":"Çağrıları daralt"}
 {"namespace":"trajectory","key":"toolbar.collapseSubCalls","source":"Collapse subcalls","target":"Alt çağrıları daralt"}
@@ -5135,7 +5143,7 @@
 {"namespace":"trajectory","key":"toolbar.expandCalls","source":"Expand calls","target":"Çağrıları genişlet"}
 {"namespace":"trajectory","key":"toolbar.expandSubCalls","source":"Expand subcalls","target":"Alt çağrıları genişlet"}
 {"namespace":"trajectory","key":"toolbar.expandTurns","source":"Expand turns","target":"Turları genişlet"}
-{"namespace":"trajectory","key":"toolbar.search","source":"Search trajectory","target":"Yörüngede ara"}
+{"namespace":"trajectory","key":"toolbar.search","source":"Search trajectory","target":"İşlem geçmişinde ara"}
 {"namespace":"trajectory","key":"toolbar.searchPlaceholder","source":"Search","target":"Ara"}
 {"namespace":"trajectory","key":"toolbar.subCalls","source":"Subcalls","target":"Alt çağrılar"}
 {"namespace":"trajectory","key":"toolbar.turns","source":"Turns","target":"Turlar"}
@@ -5157,7 +5165,7 @@
 {"namespace":"trajectory","key":"usage.sessionCumulative","source":"Session cumulative","target":"Oturum toplamı"}
 {"namespace":"trajectory","key":"usage.thisRequest","source":"This request","target":"Bu istek"}
 {"namespace":"trajectory","key":"usage.tokens","source":"Tokens","target":"Tokenlar"}
-{"namespace":"trajectory","key":"view.trajectory","source":"Trajectory","target":"Yörünge"}
+{"namespace":"trajectory","key":"view.trajectory","source":"Trajectory","target":"İşlem geçmişi"}
 {"namespace":"voice-input","key":"auto","source":"Detect automatically","target":"Otomatik algıla"}
 {"namespace":"voice-input","key":"cancel","source":"Cancel","target":"İptal"}
 {"namespace":"voice-input","key":"cancelPrepare","source":"Cancel preparation","target":"Hazırlığı iptal et"}
@@ -5382,9 +5390,11 @@
 {"namespace":"workspace","key":"row.pinned","source":"Pinned","target":"Sabitlendi"}
 {"namespace":"workspace","key":"search.clear","source":"Clear search","target":"Aramayı temizle"}
 {"namespace":"workspace","key":"search.hasMore","source":"Showing the first {n} results. Narrow your search.","target":"İlk {n} sonuç gösteriliyor. Aramayı daraltın."}
+{"namespace":"workspace","key":"search.metadataOnly","source":"Search covers only session titles, workspaces, and session IDs.","target":"Yalnızca oturum başlıklarında, çalışma alanlarında ve oturum kimliklerinde arama yapılır."}
+{"namespace":"workspace","key":"search.more","source":"More","target":"Daha fazla"}
 {"namespace":"workspace","key":"search.noMatches","source":"No matching sessions","target":"Eşleşen oturum yok"}
 {"namespace":"workspace","key":"search.pending","source":"Searching session history…","target":"Oturum geçmişi aranıyor…"}
-{"namespace":"workspace","key":"search.placeholder","source":"Search session names","target":"Oturum adlarında ara"}
+{"namespace":"workspace","key":"search.placeholder","source":"Search sessions","target":"Oturumlarda ara"}
 {"namespace":"workspace","key":"search.results.aria","source":"Search results","target":"Arama sonuçları"}
 {"namespace":"workspace","key":"search.sessions.aria","source":"Search sessions","target":"Oturumlarda ara"}
 {"namespace":"workspace","key":"section.sessions","source":"Sessions","target":"Oturumlar"}

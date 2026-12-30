@@ -18,6 +18,19 @@ Katkılar memnuniyetle karşılanır: çeviri düzeltmeleri, yeni bir DSH sürü
 
 Çeviri belleğini elle düzenlemek yerine yapılandırılmış alan dışında bir şey eklemeyin. Herhangi bir üçüncü taraf çeviriyi yalnız lisansı ve kaynağı açıkça uyumluysa ve bildirimleri korunabiliyorsa önerin; lisansı belirsiz metni göndermeyin.
 
+## Kısa terim rehberi
+
+| Kaynak | Türkçe | Bağlam |
+| --- | --- | --- |
+| agent / subagent | ajan / alt ajan | İş yapan bileşen |
+| session / workspace / worktree | oturum / çalışma alanı / çalışma ağacı | Birbirinin yerine kullanmayın |
+| plugin / connector | eklenti / bağlayıcı | Ürün adlarını çevirmeyin |
+| chat / conversation | sohbet / konuşma | Ekran / mesaj dizisi |
+| trajectory / work details | işlem geçmişi / işlem ayrıntıları | Ajan adımları |
+| Installed | Yüklü / Yüklendi | Durum / tamamlanma bildirimi |
+| Click | Tıkla / Tıklayın | Eylem etiketi / kullanıcıya yönerge |
+| Nightly / commit / webhook | Nightly / commit / webhook | Kanal ve teknik terimler |
+
 ## Kaynak değişikliği yaptıysanız
 
 - `src/client.js`: istemci yarısı. Yalnız `locale` hizmetini kullanın; DOM, stil, depolama, ağ, dinamik kod, zamanlayıcı, kullanıcı verisi toplayan telemetri eklemeyin. Dış modül çağırmayın.
@@ -53,4 +66,27 @@ Bu API testi gerçek GUI testi değildir. Yeni bir DSH taban sürümü iddia edi
 
 `tools/pack.mjs` sabit bir izin listesi kullanır; yeni bir dağıtım dosyası eklemek `tools/package-files.mjs`, `tools/build.mjs` ve doğrulayıcı üzerinde bilinçli bir değişiklik ister. `npm run pack` kendi arşivini yazmadan önce bağımsız doğrulamadan geçirir. `release/` altındaki yan dosyaları elle imza sanmayın; bunlar bütünlük özetleridir.
 
-Katkı gönderen, gönderdiği özgün kodu, belgeyi, sanat eserini ve çeviri metnini proje tarafından önerilen MIT lisansı altında paylaşmaya hakkı olduğunu onaylar. Upstream'den gelen materyal kendi bildirimleriyle kalır. Bir katkının kabulü bu önizlemenin resmî ürün haline geldiği veya her DSH sürümünde çalışacağı anlamına gelmez.
+Katkı gönderen, gönderdiği özgün kodu, belgeyi, sanat eserini ve çeviri metnini projenin MIT lisansı altında paylaşmaya hakkı olduğunu onaylar. Upstream'den gelen materyal kendi bildirimleriyle kalır. Bir katkının kabulü bu önizlemenin resmî ürün haline geldiği veya her DSH sürümünde çalışacağı anlamına gelmez.
+
+## Web testi ve sürüm farkları
+
+Linux’ta depo kökünden çalıştırın. Örnek, test araçlarını geçici klasöre kurar; pakete eklemez. DSH için pnpm ve Chrome gerekir. `CHROME_CHANNEL` tanımlanmazsa Playwright’ın Chromium kurulumu kullanılır.
+
+```sh
+npm run pack
+root=$PWD
+work=$(mktemp -d)
+(
+  set -e
+  cd "$work"
+  npm install --ignore-scripts --no-audit --no-fund @deepseek-ai/dsh@0.4.0-rc.2 playwright@1.66.1
+  export CHROME_CHANNEL=chrome
+  node "$root/tools/web-check.mjs" "$root/release/dsh-locale-tr-community-0.1.1.tgz"
+  node "$root/tools/web-check.mjs" --capture
+  node "$root/tools/drift.mjs" snapshot.json
+)
+```
+
+İlk komut arşivi temiz profile kurar, arayüzü sınar ve paketi kaldırır. `--capture`, eklentisiz ayrı profilde yalnızca test tarayıcısına gelen betikte dil kaydını gözler. Kurulu DSH dosyaları değişmez. Yakalama imzası değişirse test başarısız olur. Geçici klasördeki profilleri ve ham veriyi yayımlamayın.
+
+Haftalık ve elle tetiklenen iş akışı `@latest` ile karşılaştırır. `added`, `changed` ve `removed` varsa komut 1 döner. Yüklenmeyen sözlükler `unobserved`, eski sürümler için bilinçli tutulan anahtarlar `data/core/legacy-keys.json` ile `retainedForCompatibility` altında görünür. Bir anahtarın görünmemesi, üründen kesin olarak silindiğini kanıtlamaz. Yeni kayıtları bağlamında inceleyin; otomatik çeviri eklenmez. Bellek değişince `build-info.json` özetlerini ve sayıları inceledikten sonra testlerdeki sabit beklentileri güncelleyin.

@@ -183,9 +183,22 @@ test('the checked-in browser bundle is reproducible and loads without importing 
     assert.equal(fake.dictionaries.get(row.namespace + '/tr')[row.key], row.target, 'row ' + row.namespace + '/' + row.key)
     total++
   }
-  assert.equal(total, 5542)
+  assert.equal(total, 5552)
   assert.equal(report.namespaces, 91)
   effects[0]()
   assert.equal(fake.catalog.has('tr'), false)
   assert.equal(fake.dictionaries.size, 0)
+})
+test('cleanup calls each foreign disposer once even if reentered or repeated', () => {
+  const calls = []
+  const dispose = registerTurkish({
+    addLanguage: () => () => calls.push('language'),
+    register: name => () => {
+      calls.push(name)
+      if (calls.length === 1) dispose()
+    },
+  }, sample)
+  dispose()
+  dispose()
+  assert.deepEqual(calls, [...Object.keys(sample).reverse(), 'language'])
 })

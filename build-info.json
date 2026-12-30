@@ -1,23 +1,23 @@
 {
   "schema": "dsh-locale-tr-community/build-v1",
   "package": "dsh-locale-tr-community",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "bundle": {
     "file": "lib/client.js",
-    "bytes": 334746,
-    "sha256": "b5da66fc8705c3ae433d96b7074f3038aaea1542d7eaba572fa6ced162a87c03"
+    "bytes": 335392,
+    "sha256": "a6ad037c2ad401317669a0f6354001b579dc90726170ca87c47159c73f34f799"
   },
   "locale": "tr",
   "fallback": "en",
   "namespaces": 91,
-  "entries": 5542,
+  "entries": 5552,
   "emptyOrWhitespaceTargets": [
     "chat/message.stepProcess.sharedPrefix",
     "pluginManager/sentenceSeparator",
     "schedule.catalog/cron.part.join",
     "schedule.manager/cron.part.join"
   ],
-  "sha256": "a0ebe31df5d1d3c020d55e595f847a7b532916c3f5fdaae2affc37f3eb15821d",
+  "sha256": "0dc25d37ee52c70e47ac72cc600e0ff2f693891965a881622187e81e2337e14b",
   "checks": {
     "uniqueKeys": true,
     "typesAndSafeKeys": true,
@@ -26,19 +26,19 @@
     "namedPlaceholderMultisetPreserved": true
   },
   "members": {
-    "package.json": "4375af3e4764c0e065cb1a8abe578168a0561fe8cfed1bff6c730b9baf0da4c4",
-    "README.md": "ca44537d8c648504b779bd9120b7919bdd9dd0788f221b87123ef2da7283ad8d",
+    "package.json": "e64a25d19d113ff2cdb2ae0b767d794cbda0024a39ace6c76d8de9f5da160128",
+    "README.md": "83ebe2a46bf3eac5273f4fe18b78a9098f11a9d0a390f22cb7f45f115c1b96be",
     "LICENSE": "1ca1baf9bfee3a6b912ec5fd193b9eda5673ab06d3cefc8c6e9f1921d3767d48",
-    "THIRD_PARTY_NOTICES.md": "9d043bc23cabe8795db39dd80e329cfa07577aa59f55f36d681f35cd2e3555d6",
+    "THIRD_PARTY_NOTICES.md": "e5a91236565b74e0889736d28ad2d8d019796043fb960a1507fd0e71468cf120",
     "icon.svg": "ae4c7247867ad88702532cee95bef207a65868c82d226204e51e540a875f924e",
     "cordis.patch.yml": "8a609e83ea79a821255f541e27627afa810623b6fb61fad954ebf8a903b9ef01",
     "lib/index.js": "b928297cc02c6c47083b491307c6a1805ecf8dfd83f3abddb21cfcf7383467b3",
-    "lib/client.js": "b5da66fc8705c3ae433d96b7074f3038aaea1542d7eaba572fa6ced162a87c03",
-    "locale/tr.json": "e6992f0e855e83a8ca7bf82c956a7a5673b0b13e6f39c92311d4efd33e20c80b",
-    "locale/en.json": "de32ac82bad9cbccc41116738634a9155144ef0f563da4d74655ff32da960e9b",
-    "docs/DETAIL.md": "313dcf4c8c373725489361b7312a9fe8eba796e6defda4a0dc9a526161e7c6f0",
-    "docs/INSTALL.md": "6eb9198ca708b65d0d7f82eface479f7d3b4403e927208edaad6d851af17982e",
+    "lib/client.js": "a6ad037c2ad401317669a0f6354001b579dc90726170ca87c47159c73f34f799",
+    "locale/tr.json": "e43af84b427c364635cc790a897cb03f67b70e9cb446541e285a7413e43e566e",
+    "locale/en.json": "40c5a2ef2dcb56a5b7df738270daab25bf9aa47bd920f11d50986af4c97b8976",
+    "docs/DETAIL.md": "5138c944db9177eb5a1abd26987ab3efc863d901804d4020b861dbdf136fea94",
+    "docs/INSTALL.md": "5d085f1e83138c0a1e9e1942dacc8ac7a3d42215103b828c678d3ec64d45ed7d",
     "licenses/DeepSeek-DSH-MIT.txt": "ebb4f09972aee8608be255debaf78451a68e95c290f55c240dec2ecfa16ea6be"
   },
-  "compatibilityClaim": "Locale API and packaging only; not tested inside a running DSH GUI by this build."
+  "compatibilityClaim": "Locale API and packaging only; GUI checks are recorded separately."
 }

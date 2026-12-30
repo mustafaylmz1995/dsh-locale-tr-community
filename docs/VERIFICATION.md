@@ -1,6 +1,17 @@
-# Doğrulama kaydı — 0.1.0 yayın adayı
+# Doğrulama — 0.1.1
 
-Kayıt tarihi: 30 Aralık 2026. Ortam: Windows, Node.js v26.12.1, npm 11.20.0. Sınanan DSH: bu makinede kurulu DeepSeek Harness Desktop'ın paketlediği `@deepseek-ai/dsh` ve `@deepseek-ai/dsh-client-locale`, ikisi de **0.4.0-alpha.1**. pnpm işlemleri DSH'nin kendi çalıştırıcısıyla `v11.22.0` olarak raporlandı.
+30 Aralık 2026 · Linux · Node.js 26.7.0. `npm run build`, `npm run pack` ve `npm run verify` ile üretilen arşivde 14 dosya, 91 ad alanı ve 5.552 kayıt denetlendi. SHA-256 değerleri her sürümün `release-info.json` dosyasındadır.
+
+- Resmî `@deepseek-ai/dsh-client-locale` sürümleri `0.4.0-alpha.1` ve `0.4.0-rc.2` ile ayrı ayrı 27 test. Çalışma zamanı verilmezse üç entegrasyon testi atlanır.
+- DSH `0.4.0-rc.2` CLI ve temiz `DSH_HOME`: yerel arşiv kurulumu, Chromium tabanlı tarayıcıda Ayarlar, Türkçe → English → Türkçe, yenileme ve CLI ile kaldırma. [Ekran görüntüsü](assets/web-rc2-tr.png).
+- Ayrı, eklentisiz bir profilde gözlenen 69 ad alanında 3.356 İngilizce kayıt karşılaştırıldı. 10 ekleme ve 4 metin değişikliği işlendi. Önceki sürüm için tutulan 7 anahtar ayrı raporlanıyor. Gözlenmeyen 22 ad alanı hakkında güncellik iddiası yok.
+- [Tekrarlama adımları](../CONTRIBUTING.md). Native Desktop, kullanıcı hesabı, model çağrısı ve tüm görünümlerin dil denetimi kapsam dışıdır.
+
+## 0.1.0 — tarihsel paketleme kaydı
+
+Aşağıdaki notlar yayından önceki durumu anlatır. Sonrasında [v0.1.0 yayımlandı](https://github.com/mustafaylmz1995/dsh-locale-tr-community/releases/tag/v0.1.0) ve [gerçek Web arayüzü sınandı](GUI-VERIFICATION.md).
+
+Kayıt tarihi: 30 Aralık 2026. Ortam: Windows, Node.js v26.12.1, npm 11.20.0. Sınanan DSH: DeepSeek Harness Desktop'ın paketlediği `@deepseek-ai/dsh` ve `@deepseek-ai/dsh-client-locale`, ikisi de **0.4.0-alpha.1**. pnpm işlemleri DSH'nin kendi çalıştırıcısıyla `v11.22.0` olarak raporlandı.
 
 Bu belge gözlenen sonuçları ve **gözlenmeyenleri** ayırır. Kaynak depodadır, dağıtılan `.tgz` içinde yoktur. Buradaki tarih doğrulama kaydının tarihidir; sürümün dağıtımı ve olası sonraki düzeltmeler bu kayıttan ayrı işlerdir.
 
