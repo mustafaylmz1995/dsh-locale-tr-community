@@ -4,6 +4,8 @@ Kayıt tarihi: 30 Aralık 2026. Ortam: Windows, Node.js v26.12.1, npm 11.20.0. S
 
 Bu belge gözlenen sonuçları ve **gözlenmeyenleri** ayırır. Kaynak depodadır, dağıtılan `.tgz` içinde yoktur. Buradaki tarih doğrulama kaydının tarihidir; sürümün dağıtımı ve olası sonraki düzeltmeler bu kayıttan ayrı işlerdir.
 
+> **Sonraki kayıt — 30 Aralık 2026:** Bu belge, yayımlanan `0.1.0` adayı ve arşivi için ilk paket/API doğrulamasının tarihsel kaydıdır. Yayımdan sonra aynı arşivle yeni ve boş bir profilde gerçek DSH Web arayüzü de denendi. Bu deneme, aşağıdaki “bu paketle başlatılıp gerçek tarayıcıda incelenmedi” sınırını **sonraki smoke test kapsamında** aşar; native Desktop, oturum açma ve model akışları yine kapsam dışıdır. Kurulum, dil değişimi ve ekranda İngilizce kalan gerçek gözlemler için bkz. [İzole Web GUI doğrulaması](GUI-VERIFICATION.md).
+
 ## 1. Son arşiv ve özetler
 
 | Alan | Son değer |
@@ -90,7 +92,7 @@ Bu, paketin gerçek DSH komut satırı kurulum doğrulaması, sürüm denetimi v
 Aşağıdaki maddeler, bu aday ve nihai arşivi için yapılan paket/API doğrulamasının sınırlarını tanımlar. Bunlar GitHub üzerinden topluluk deposunun ve `v0.1.0` önizlemesinin yayımlanmasını değil, doğrulamanın hangi mühendislik iddialarını kanıtladığını sınırlar.
 
 - Resmî DSH/Desktop çalışma zamanına, canlı kullanıcı profillerine veya yerel yamalı uygulamaya kurulum yapılmadı. DSH'ye ait çalışan bir sürece müdahale edilmedi. Bu makinedeki mevcut yerel Türkçe yama 0.11.0 bu projenin parçası değildir ve değiştirilmedi.
-- DSH Web arayüzü bu paketle başlatılıp gerçek bir tarayıcıda işlenmiş ekran, dil seçici etkileşimi, native Desktop penceresi veya güncelleme dayanıklılığı doğrulanmadı. `build-info.json` bu nedenle “not tested inside a running DSH GUI” der. API testi gerçek sınıfı kullanır ama React ağacı, Cordis istemci kabı, ayar deposu veya CSS çalıştırmaz.
+- Bu ilk paket/API doğrulamasında DSH Web arayüzü bu paketle başlatılıp gerçek bir tarayıcıda işlenmiş ekran, dil seçici etkileşimi, native Desktop penceresi veya güncelleme dayanıklılığı doğrulanmadı. `build-info.json` bu nedenle yayımlanan arşivde “not tested inside a running DSH GUI” der. API testi gerçek sınıfı kullanır ama React ağacı, Cordis istemci kabı, ayar deposu veya CSS çalıştırmaz. **Yayım sonrası ayrı kayıt:** izole Web GUI smoke testinin gerçek işlenmiş ekranları ve sınırları [GUI-VERIFICATION.md](GUI-VERIFICATION.md) belgesindedir; native Desktop yüzeyi bu denemede de yoktur.
 - Native konuşmacı editoryal incelemesi, çeviri kalitesi ölçümü, bütün ekranlarda metin taşması/kesilmesi veya biçim denetimi yapılmadı. Otomatik kontroller yalnız bütünlük ve mekanik tutarlılığı gösterir.
 - 0.4.0-alpha.1 dışında DSH sürümü denenmedi. Üst sürüm uyumluluğu, upstream dil anahtarlarının gelecekteki değişimi veya yerel kabuk kapsamı garanti edilmez.
 - npm registryye yayın, npm paketi üretimi yerine bağımlılıksız özel paketleme, GitHub deposu oluşturma, push, sürüm yayımlama, imzalama, dış yorum veya duyuru yapılmadı. `private: true` yanlışlıkla npm yayınına karşı korur; ad kullanılabilirliği yalnız npm için ön sorguda görüldü, GitHub hesabında müsaitlik doğrulanmadı.
